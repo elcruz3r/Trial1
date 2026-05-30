@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTBK Tube - Platform Belajar SNBT</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <button class="icon-btn"><span class="material-symbols-rounded">menu</span></button>
+            <div class="logo" onclick="goHome()" style="cursor: pointer;">
+                <span class="material-symbols-rounded logo-icon" style="color: var(--md-sys-color-primary);">school</span>
+                <h1>UTBK Tube</h1>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <span class="material-symbols-rounded search-icon">search</span>
+                <input type="text" id="searchInput" placeholder="Cari TryOut, Materi Kuliah, SNBT..." onkeypress="handleSearch(event)">
+            </div>
+            <button class="icon-btn mic-btn" onclick="triggerSearch()"><span class="material-symbols-rounded">search</span></button>
+        </div>
+
+        <div class="nav-right">
+            <button class="icon-btn"><span class="material-symbols-rounded">notifications</span></button>
+            <div class="profile-pic">D</div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        
+        <aside class="sidebar">
+            <a href="#" class="sidebar-item active" onclick="filterHome('Semua')">
+                <span class="material-symbols-rounded">home</span>
+                <span>Beranda</span>
+            </a>
+            <a href="#" class="sidebar-item" onclick="filterHome('Info Kuliah')">
+                <span class="material-symbols-rounded">school</span>
+                <span>Info Kuliah</span>
+            </a>
+            <a href="#" class="sidebar-item" onclick="filterHome('TryOut SNBT')">
+                <span class="material-symbols-rounded">timer</span>
+                <span>TryOut</span>
+            </a>
+            <hr class="divider">
+            
+            <button class="sidebar-item dropdown-btn" id="mapelBtn">
+                <span class="material-symbols-rounded">menu_book</span>
+                <span>Mapel</span>
+                <span class="material-symbols-rounded expand-icon">expand_more</span>
+            </button>
+            <div class="dropdown-container" id="mapelDropdown">
+                <a href="#" class="sidebar-subitem" onclick="filterHome('Penalaran Umum')">Penalaran Umum</a>
+                <a href="#" class="sidebar-subitem" onclick="filterHome('Pengetahuan Kuantitatif')">Pengetahuan Kuantitatif</a>
+                <a href="#" class="sidebar-subitem" onclick="filterHome('PBM')">Bacaan & Menulis</a>
+            </div>
+        </aside>
+
+        <main class="content" id="mainContent">
+            
+            <div id="home-view">
+                <div class="chips-container" id="chipsContainer">
+                    <button class="chip active" onclick="filterHome('Semua')">Semua</button>
+                    <button class="chip" onclick="filterHome('Tips SNBP')">Tips SNBP</button>
+                    <button class="chip" onclick="filterHome('Persiapan UTBK')">Persiapan UTBK</button>
+                    <button class="chip" onclick="filterHome('Pengetahuan Kuantitatif')">Kuantitatif</button>
+                    <button class="chip" onclick="filterHome('Info Jurusan Kuliah')">Jurusan Kuliah</button>
+                </div>
+
+                <div class="shorts-section" id="shortsSection">
+                    <div class="shorts-header">
+                        <span class="material-symbols-rounded" style="color: #ff0000;">app_shortcut</span>
+                        <h3>Shorts Pendidikan</h3>
+                    </div>
+                    <div class="shorts-container" id="shortsGrid">
+                        </div>
+                </div>
+
+                <div class="video-grid" id="homeGrid">
+                    </div>
+            </div>
+
+            <div id="search-view" style="display: none;">
+                <div class="search-header">
+                    <h2 id="search-title-text">Hasil Pencarian</h2>
+                </div>
+                <div class="video-grid" id="searchGrid">
+                    </div>
+            </div>
+
+            <div id="watch-view" style="display: none;">
+                <div class="watch-container">
+                    <div class="player-section">
+                        <div class="iframe-container">
+                            <iframe id="yt-player" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <h2 id="watch-title" class="watch-title">Memuat judul...</h2>
+                        <div class="watch-channel-info">
+                            <div class="channel-avatar" id="watch-avatar">CH</div>
+                            <div>
+                                <h4 id="watch-channel-name">Nama Channel</h4>
+                                <p class="watch-sub-text">Pendidikan & UTBK</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="related-section" id="related-videos">
+                        <h3 style="margin-bottom: 12px; font-size: 16px;">Video Serupa</h3>
+                        <div id="relatedGrid">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <button id="fabTop" class="fab-top" onclick="scrollToTop()">
+            <span class="material-symbols-rounded">arrow_upward</span>
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

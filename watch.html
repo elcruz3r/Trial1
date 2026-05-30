@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Menonton - UTBK Tube</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="logo-area">
+            <span class="material-symbols-outlined menu-icon" onclick="window.location.href='index.html'">arrow_back</span>
+            <div class="logo desktop-only" onclick="window.location.href='index.html'">
+                <span class="material-symbols-outlined logo-icon">school</span>
+                <h1>UTBK Tube</h1>
+            </div>
+        </div>
+        
+        <div class="search-area desktop-only">
+            <div class="search-box">
+                <input type="text" placeholder="Cari materi UTBK, TryOut...">
+                <button class="search-btn"><span class="material-symbols-outlined">search</span></button>
+            </div>
+        </div>
+        
+        <div class="profile-area">
+            <span class="material-symbols-outlined mobile-only">search</span>
+            <span class="material-symbols-outlined mobile-only">cast</span>
+            <span class="material-symbols-outlined desktop-only">more_vert</span>
+        </div>
+    </header>
+
+    <main class="watch-layout">
+        <section class="primary-content">
+            
+            <div class="video-container" id="videoContainer">
+                <div id="ytplayer"></div> 
+                
+                <div class="player-error" id="playerError" style="display: none;">
+                    <span class="material-symbols-outlined error-icon">error</span>
+                    <p>Gagal memuat video</p>
+                </div>
+
+                <div class="custom-controls" id="customControls">
+                    <div class="progress-area" id="progressArea">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="controls-main">
+                        <div class="controls-left">
+                            <button id="playPauseBtn" class="control-btn"><span class="material-symbols-outlined">play_arrow</span></button>
+                            <button id="muteBtn" class="control-btn desktop-only"><span class="material-symbols-outlined">volume_up</span></button>
+                            <span class="time-display"><span id="currentTime">0:00</span> / <span id="totalTime">0:00</span></span>
+                        </div>
+                        <div class="controls-right">
+                            <button id="fullscreenBtn" class="control-btn"><span class="material-symbols-outlined">fullscreen</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="watch-title" id="watchTitle">Memuat judul...</h1>
+            
+            <div class="watch-metadata">
+                <div class="channel-info-large">
+                    <div class="channel-avatar-large"><span class="material-symbols-outlined">school</span></div>
+                    <div class="channel-text">
+                        <h3 id="watchChannel">Nama Channel</h3>
+                        <p>Subscriber</p>
+                    </div>
+                    <button class="subscribe-btn">Subscribe</button>
+                </div>
+
+                <div class="action-buttons touch-scrollable">
+                    <div class="like-dislike-group">
+                        <button class="action-btn"><span class="material-symbols-outlined">thumb_up</span> <span id="likeCount">Suka</span></button>
+                        <button class="action-btn" style="border-left: 1px solid var(--md-sys-color-surface-container);"><span class="material-symbols-outlined">thumb_down</span></button>
+                    </div>
+                    <button class="action-btn"><span class="material-symbols-outlined">share</span> Bagikan</button>
+                    <button class="action-btn"><span class="material-symbols-outlined">download</span> Download</button>
+                    <button class="action-btn"><span class="material-symbols-outlined">save</span> Simpan</button>
+                </div>
+            </div>
+
+            <div class="description-box" id="descBox">
+                <p class="desc-stats" id="watchStats">0 x ditonton • Tanggal</p>
+                <div class="desc-text-wrapper">
+                    <p class="desc-text" id="watchDesc">Memuat deskripsi...</p>
+                </div>
+                <button class="show-more-btn" id="showMoreBtn">Tampilkan lebih banyak</button>
+            </div>
+
+            <div class="comments-section">
+                <div class="comments-header">
+                    <h3>Komentar <span id="commentCount">0</span></h3>
+                    <div class="channel-avatar desktop-only"><span class="material-symbols-outlined">sort</span> <span style="font-size: 0.9rem; margin-left: 4px;">Urutkan</span></div>
+                </div>
+                <div class="add-comment">
+                    <div class="comment-avatar"><span class="material-symbols-outlined">account_circle</span></div>
+                    <input type="text" placeholder="Tambahkan komentar..." disabled>
+                </div>
+                
+                <div class="comment-list">
+                    <div class="comment-item">
+                        <div class="comment-avatar"><span class="material-symbols-outlined">account_circle</span></div>
+                        <div class="comment-content">
+                            <p class="comment-meta"><strong>Siswa Pejuang PTN</strong> • 2 jam yang lalu</p>
+                            <p>Sangat membantu untuk persiapan ujian nanti, terima kasih!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="oauth-disclaimer">
+                    <p>Integrasi akun Google diperlukan untuk melihat/membalas komentar.</p>
+                </div>
+            </div>
+        </section>
+
+        <aside class="secondary-content" id="relatedVideos">
+            <div class="filter-chips-sidebar touch-scrollable">
+                <div class="chip active">Semua</div>
+                <div class="chip">UTBK!</div>
+                <div class="chip">Terkait</div>
+                <div class="chip">Baru diupload</div>
+            </div>
+            <div id="relatedVideosContainer"></div>
+        </aside>
+    </main>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="watch.js"></script>
+</body>
+</html>
